@@ -29,10 +29,11 @@ Sistem ini menggunakan model all-MiniLM-L6-v2 untuk mengubah teks mentah menjadi
 Akurasi dihitung menggunakan Cosine Similarity untuk mencari jarak antar vektor teks:
 
 ### 💻 Core Logic (Python)
-
+```text
 embeddings_user = model.encode(data.teks_user, convert_to_tensor=True)
 cosine_scores = util.cos_sim(embeddings_user, embeddings_db)
 return {"skor_tertinggi": float(max(cosine_scores[0])) * 100}
+```
 
 ## ☁️ 3. Cloud Sync & Data Persistence
 
