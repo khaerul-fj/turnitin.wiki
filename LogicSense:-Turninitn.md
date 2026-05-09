@@ -25,8 +25,14 @@ python_service/venv/
 Sistem ini menggunakan model all-MiniLM-L6-v2 untuk mengubah teks mentah menjadi vektor matematis, memungkinkan deteksi terhadap teknik parafrase yang biasanya lolos dari string matching biasa.
 
 ### 📐 Mathematical Foundation
+Sistem LogicSense menghitung kedekatan makna antar dokumen menggunakan rumus:
 
-Akurasi dihitung menggunakan Cosine Similarity untuk mencari jarak antar vektor teks:
+$$\text{Similarity} = \cos(\theta) = \frac{\sum_{i=1}^{n} A_i B_i}{\sqrt{\sum_{i=1}^{n} A_i^2} \sqrt{\sum_{i=1}^{n} B_i^2}}$$
+
+**Keterangan:**
+*   **$A \cdot B$**: Produk titik (*dot product*) dari vektor dokumen A dan B.
+*   **$\|A\| \|B\|$**: Perkalian panjang (*magnitude*) dari masing-masing vektor.
+*   **$\theta$**: Sudut antara dua vektor; semakin kecil sudutnya ($\cos \theta$ mendekati 1), semakin mirip dokumen tersebut.
 
 ### 💻 Core Logic (Python)
 ```text
