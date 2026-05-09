@@ -1,4 +1,4 @@
-# 🛡️ LogicSense: The Anomaly Plagiarism Engine (Full Documentation)
+# 🛡️ LogicSense: The Anomaly Plagiarism Engine
 
 > **Status**: 🟢 Production Ready | **Engine**: Transformer-Based | **Identity**: Anomaly Project
 
@@ -19,6 +19,7 @@ Kami menerapkan **Zero-Leak Policy** pada repositori publik dengan menggunakan `
 .env
 codeigniter/vendor/
 python_service/venv/
+```
 
 ## 🧠 2. AI Engine & Semantic Logic
 Sistem ini menggunakan model all-MiniLM-L6-v2 untuk mengubah teks mentah menjadi vektor matematis, memungkinkan deteksi terhadap teknik parafrase yang biasanya lolos dari string matching biasa.
