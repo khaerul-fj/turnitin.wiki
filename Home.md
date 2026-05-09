@@ -40,9 +40,9 @@ return {"skor_tertinggi": float(max(cosine_scores[0])) * 100}
 Integrasi dengan Supabase Cloud memastikan bahwa data referensi bersifat scalable dan selalu tersedia bagi layanan AI tanpa terikat pada penyimpanan lokal.
 
 ### 📡 Data Flow
-* 1. Request: CI4 mengekstraksi teks dari PDF user dan menarik data referensi dari Supabase via REST API.
-* 2. Process: AI Layer (Python) membandingkan data cloud dengan teks input user menggunakan model Transformer.
-* 3. Response: Hasil perhitungan dikirim kembali ke dashboard user secara real-time.
+* Request: CI4 mengekstraksi teks dari PDF user dan menarik data referensi dari Supabase via REST API.
+* Process: AI Layer (Python) membandingkan data cloud dengan teks input user menggunakan model Transformer.
+* Response: Hasil perhitungan dikirim kembali ke dashboard user secara real-time.
 
 ---
 *"Building a legacy through code. Because being normal is a mistake."*
