@@ -1,20 +1,46 @@
-# 🧠 LogicSense: Intelligence Plagiarism Detection
+# 🛡️ LogicSense: The Anomaly Plagiarism Engine (Full Documentation)
 
-Selamat datang di dokumentasi resmi **LogicSense**. Proyek ini adalah sistem deteksi plagiarisme hybrid yang dirancang untuk memastikan orisinalitas karya melalui analisis semantik.
+> **Status**: 🟢 Production Ready | **Engine**: Transformer-Based | **Identity**: Anomaly Project
 
-## 📑 Daftar Isi
-* [Arsitektur Sistem](#-arsitektur-sistem)
-* [Metodologi AI](#-metodologi-ai)
-* [Integrasi Cloud](#-integrasi-cloud)
-
-## 🏗️ Arsitektur Sistem
-LogicSense menggunakan pendekatan **Hybrid-Service**:
-1. **Web Layer (CodeIgniter 4)**: Menangani manajemen file dan UI.
-2. **AI Layer (FastAPI)**: Menghitung skor kemiripan secara asinkron.
-3. **Cloud Layer (Supabase)**: Penyimpanan data referensi terpusat.
-
-## 🧪 Metodologi AI
-Sistem ini tidak menggunakan pencocokan kata mentah. Kami mengimplementasikan **Semantic Similarity** menggunakan model `all-MiniLM-L6-v2`. Hal ini memungkinkan sistem mendeteksi kecurangan meskipun penulis melakukan parafrase kalimat.
+**LogicSense** bukan sekadar alat pengecek kata konvensional. Ini adalah manifestasi dari arsitektur hybrid yang menggabungkan kecerdasan buatan dengan skalabilitas cloud untuk menciptakan sebuah sistem deteksi yang presisi dan independen.
 
 ---
-*"Building a legacy through code. LogicSense is part of the Anomaly journey."*
+
+## 🏗️ 1. Technical Implementation & Security
+LogicSense memisahkan beban kerja untuk menjaga performa tetap optimal melalui tiga layer utama:
+*   **Web Layer**: Menggunakan **CodeIgniter 4** untuk menangani Frontend, User Management, dan File Parsing.
+*   **AI Layer**: Menggunakan **FastAPI** (Python) sebagai microservice khusus untuk perhitungan semantik.
+*   **Data Layer**: Menggunakan **Supabase** untuk infrastruktur database dan cloud storage terpusat.
+
+### 🔐 Security Protocols
+Kami menerapkan **Zero-Leak Policy** pada repositori publik dengan menggunakan `.gitignore` untuk melindungi kredensial sensitif:
+```text
+# Git Security Manifest
+.env
+codeigniter/vendor/
+python_service/venv/
+
+## 🧠 2. AI Engine & Semantic Logic
+Sistem ini menggunakan model all-MiniLM-L6-v2 untuk mengubah teks mentah menjadi vektor matematis, memungkinkan deteksi terhadap teknik parafrase yang biasanya lolos dari string matching biasa.
+
+### 📐 Mathematical Foundation
+
+Akurasi dihitung menggunakan Cosine Similarity untuk mencari jarak antar vektor teks:
+
+### 💻 Core Logic (Python)
+
+embeddings_user = model.encode(data.teks_user, convert_to_tensor=True)
+cosine_scores = util.cos_sim(embeddings_user, embeddings_db)
+return {"skor_tertinggi": float(max(cosine_scores[0])) * 100}
+
+## ☁️ 3. Cloud Sync & Data Persistence
+
+Integrasi dengan Supabase Cloud memastikan bahwa data referensi bersifat scalable dan selalu tersedia bagi layanan AI tanpa terikat pada penyimpanan lokal.
+
+### 📡 Data Flow
+* 1. Request: CI4 mengekstraksi teks dari PDF user dan menarik data referensi dari Supabase via REST API.
+* 2. Process: AI Layer (Python) membandingkan data cloud dengan teks input user menggunakan model Transformer.
+* 3. Response: Hasil perhitungan dikirim kembali ke dashboard user secara real-time.
+
+---
+*"Building a legacy through code. Because being normal is a mistake."*
